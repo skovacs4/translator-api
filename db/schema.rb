@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_03_115502) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_03_121638) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -21,4 +21,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_03_115502) do
     t.datetime "updated_at", null: false
     t.index ["source_language_code", "target_language_code"], name: "idx_on_source_language_code_target_language_code_18eb0d76e6", unique: true
   end
+
+  create_table "terms", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "glossary_id", null: false
+    t.string "source_term"
+    t.string "target_term"
+    t.datetime "updated_at", null: false
+    t.index ["glossary_id"], name: "index_terms_on_glossary_id"
+  end
+
+  create_table "translations", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "glossary_id", null: false
+    t.string "source_language_code"
+    t.text "source_text"
+    t.string "target_language_code"
+    t.datetime "updated_at", null: false
+    t.index ["glossary_id"], name: "index_translations_on_glossary_id"
+  end
+
+  add_foreign_key "terms", "glossaries"
+  add_foreign_key "translations", "glossaries"
 end

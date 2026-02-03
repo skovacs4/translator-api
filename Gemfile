@@ -46,6 +46,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Add CSV support for Ruby's standard library
+  gem 'csv'
 end
 
 group :development, :test do
