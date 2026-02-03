@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_03_121638) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_03_123236) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -33,7 +33,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_03_121638) do
 
   create_table "translations", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "glossary_id", null: false
+    t.bigint "glossary_id"
     t.string "source_language_code"
     t.text "source_text"
     t.string "target_language_code"
